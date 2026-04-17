@@ -1,0 +1,59 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="520"
+        d:DesignHeight="560"
+        x:Class="MatheeBookingSystem.Views.Windows.AddEditServiceWindow"
+        Width="520"
+        Height="560"
+        MinWidth="520"
+        MinHeight="560"
+        MaxWidth="520"
+        MaxHeight="560"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Услуга">
+  <Grid Margin="12" RowDefinitions="Auto,*,Auto">
+    <TextBlock x:Name="headerTextBlock" Text="Добавление услуги" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="8" Margin="0,0,0,8">
+        <TextBlock Text="Название"/>
+        <TextBox x:Name="nameTextBox"/>
+
+        <TextBlock Text="Описание"/>
+        <TextBox x:Name="descriptionTextBox" Height="100" AcceptsReturn="True" TextWrapping="Wrap"/>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <StackPanel>
+            <TextBlock Text="Цена"/>
+            <TextBox x:Name="priceTextBox"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Длительность (мин)"/>
+            <TextBox x:Name="durationTextBox"/>
+          </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Категория"/>
+        <ComboBox x:Name="categoryComboBox"/>
+
+        <TextBlock Text="Коллекция"/>
+        <ComboBox x:Name="collectionComboBox"/>
+
+        <TextBlock Text="Мастер"/>
+        <ComboBox x:Name="masterComboBox"/>
+
+        <TextBlock Text="Путь к изображению"/>
+        <TextBox x:Name="imagePathTextBox" Watermark="Assets/Images/service-1.png"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+      <Button Content="Сохранить" Height="36" Click="OnSaveClick"/>
+      <Button Grid.Column="1" Content="Отмена" Height="36" Click="OnCancelClick"/>
+    </Grid>
+  </Grid>
+</Window>

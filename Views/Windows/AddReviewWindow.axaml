@@ -1,0 +1,32 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="480"
+        d:DesignHeight="330"
+        x:Class="MatheeBookingSystem.Views.Windows.AddReviewWindow"
+        Width="480"
+        Height="330"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Оставить отзыв">
+  <Grid Margin="14" RowDefinitions="Auto,*,Auto">
+    <TextBlock Text="Новый отзыв" FontSize="22" FontWeight="Bold" Margin="0,0,0,8"/>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="8" Margin="0,0,0,8">
+        <TextBlock Text="Оценка"/>
+        <ComboBox x:Name="ratingComboBox"/>
+
+        <TextBlock Text="Комментарий"/>
+        <TextBox x:Name="commentTextBox" Height="130" AcceptsReturn="True" TextWrapping="Wrap"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+      <Button Content="Сохранить" Height="36" Click="OnSaveClick"/>
+      <Button Grid.Column="1" Content="Отмена" Height="36" Click="OnCancelClick"/>
+    </Grid>
+  </Grid>
+</Window>

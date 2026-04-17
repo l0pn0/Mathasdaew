@@ -1,0 +1,51 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="540"
+        d:DesignHeight="560"
+        x:Class="MatheeBookingSystem.Views.Windows.AddEditUserWindow"
+        Width="540"
+        Height="560"
+        MinWidth="540"
+        MinHeight="560"
+        MaxWidth="540"
+        MaxHeight="560"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Пользователь">
+  <Grid Margin="12" RowDefinitions="Auto,*,Auto">
+    <TextBlock x:Name="headerTextBlock" Text="Добавление пользователя" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="8" Margin="0,0,0,8">
+        <TextBlock Text="ФИО"/>
+        <TextBox x:Name="fullNameTextBox"/>
+
+        <TextBlock Text="Логин"/>
+        <TextBox x:Name="loginTextBox"/>
+
+        <TextBlock x:Name="passwordTextBlock" Text="Пароль"/>
+        <TextBox x:Name="passwordTextBox" PasswordChar="*"/>
+
+        <TextBlock Text="Телефон"/>
+        <TextBox x:Name="phoneTextBox"/>
+
+        <TextBlock Text="Email"/>
+        <TextBox x:Name="emailTextBox"/>
+
+        <TextBlock Text="Баланс"/>
+        <TextBox x:Name="balanceTextBox" Text="0"/>
+
+        <TextBlock Text="Роль"/>
+        <ComboBox x:Name="roleComboBox"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+      <Button Content="Сохранить" Height="36" Click="OnSaveClick"/>
+      <Button Grid.Column="1" Content="Отмена" Height="36" Click="OnCancelClick"/>
+    </Grid>
+  </Grid>
+</Window>

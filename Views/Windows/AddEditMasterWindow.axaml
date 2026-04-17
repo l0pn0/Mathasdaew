@@ -1,0 +1,42 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="520"
+        d:DesignHeight="500"
+        x:Class="MatheeBookingSystem.Views.Windows.AddEditMasterWindow"
+        Width="520"
+        Height="500"
+        MinWidth="520"
+        MinHeight="500"
+        MaxWidth="520"
+        MaxHeight="500"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Мастер">
+  <Grid Margin="12" RowDefinitions="Auto,*,Auto">
+    <TextBlock x:Name="headerTextBlock" Text="Добавление мастера" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="8" Margin="0,0,0,8">
+        <TextBlock Text="Пользователь"/>
+        <ComboBox x:Name="userComboBox"/>
+
+        <TextBlock Text="Уровень квалификации"/>
+        <ComboBox x:Name="qualificationLevelComboBox"/>
+
+        <TextBlock Text="Стаж (лет)"/>
+        <TextBox x:Name="experienceYearsTextBox" Text="0"/>
+
+        <TextBlock Text="Специализация"/>
+        <TextBox x:Name="specialtyTextBox" Height="100" AcceptsReturn="True" TextWrapping="Wrap"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+      <Button Content="Сохранить" Height="36" Click="OnSaveClick"/>
+      <Button Grid.Column="1" Content="Отмена" Height="36" Click="OnCancelClick"/>
+    </Grid>
+  </Grid>
+</Window>

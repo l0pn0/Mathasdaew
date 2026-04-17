@@ -1,0 +1,37 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="480"
+        d:DesignHeight="360"
+        x:Class="MatheeBookingSystem.Views.Windows.AddAppointmentWindow"
+        Width="480"
+        Height="360"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Запись на услугу">
+  <Grid Margin="14" RowDefinitions="Auto,*,Auto">
+    <TextBlock Text="Запись на услугу" FontSize="22" FontWeight="Bold" Margin="0,0,0,8"/>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="8" Margin="0,0,0,8">
+        <TextBlock x:Name="serviceNameTextBlock" FontWeight="SemiBold" TextWrapping="Wrap" />
+
+        <TextBlock Text="Мастер"/>
+        <ComboBox x:Name="masterComboBox"/>
+
+        <TextBlock Text="Дата"/>
+        <DatePicker x:Name="appointmentDatePicker"/>
+
+        <TextBlock Text="Время (HH:mm)"/>
+        <TextBox x:Name="appointmentTimeTextBox" Text="12:00"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+      <Button Content="Записаться" Height="36" Click="OnCreateClick"/>
+      <Button Grid.Column="1" Content="Отмена" Height="36" Click="OnCancelClick"/>
+    </Grid>
+  </Grid>
+</Window>
